@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300">
+  <title>Ad player</title>
+  <!-- A scripted SVG document: a click anywhere opens an ad tab. -->
+  <rect id="play" width="400" height="300" fill="#fee" />
+  <script>
+    document.addEventListener('click', () => window.open('http://ads.test/landing.html?t=svg', '_blank'));
+  </script>
+</svg>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Player with popunder (same site)</title>
+  </head>
+  <body>
+    <button id="play" type="button" style="width: 200px; height: 80px">Play</button>
+    <script src="/player-frame.js"></script>
+    <script>
+      // Typical popunder: every click anywhere on the player opens an ad tab.
+      document.addEventListener(
+        'click',
+        () => {
+          window.open('http://ads.test/landing.html?t=popunder', '_blank');
+        },
+        true,
+      );
+    </script>
+  </body>
+</html>

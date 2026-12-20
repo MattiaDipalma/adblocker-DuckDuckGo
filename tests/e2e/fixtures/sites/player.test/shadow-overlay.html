@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Player with overlay in a closed shadow root</title>
+  </head>
+  <body style="margin: 0">
+    <div id="stage" style="position: relative; width: 600px; height: 300px">
+      <div id="player" style="position: absolute; inset: 0; background: #222; color: #fff">PLAYER</div>
+      <div id="ad-host" style="position: absolute; inset: 0; z-index: 10"></div>
+    </div>
+    <script>
+      // The ad link hides in a closed shadow root, so the page only sees its host element.
+      const root = document.getElementById('ad-host').attachShadow({ mode: 'closed' });
+      root.innerHTML =
+        '<a href="http://ads.test/landing.html?t=shadow" target="_blank" style="position:absolute;inset:0;display:block"></a>';
+    </script>
+    <script src="/player-frame.js"></script>
+  </body>
+</html>

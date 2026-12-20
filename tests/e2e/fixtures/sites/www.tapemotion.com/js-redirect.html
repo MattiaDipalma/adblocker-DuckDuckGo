@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <script>
+      // Interstitial on the protected site that forwards the new tab to an ad.
+      const to = new URLSearchParams(location.search).get('to');
+      setTimeout(() => location.replace(to), 400);
+    </script>
+  </body>
+</html>

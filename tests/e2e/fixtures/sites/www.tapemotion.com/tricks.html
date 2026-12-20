@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TapeMotion click tricks</title>
+    <style>
+      a, button { display: inline-block; margin: 8px; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <h1>Click tricks (test page)</h1>
+    <p>
+      <a id="self" href="/other.html">Another movie</a>
+      <a id="blank" target="_blank" href="/other.html">Another movie (new tab)</a>
+      <a id="external" href="http://other.test/page.html">A site outside tapemotion</a>
+    </p>
+    <form id="form" action="/other.html" method="get">
+      <button id="submit" type="submit">Search the site</button>
+    </form>
+    <form id="external-form" action="http://other.test/page.html" method="get">
+      <button id="external-submit" type="submit">Pay on another site</button>
+    </form>
+    <button id="download" type="button">Download my notes</button>
+    <script src="/tricks.js"></script>
+  </body>
+</html>

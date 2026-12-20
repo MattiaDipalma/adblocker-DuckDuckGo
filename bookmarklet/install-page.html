@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installa Popup Shield per DuckDuckGo</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f6fb; --bg-glow: rgba(37, 99, 235, 0.10);
+    --card: #ffffff; --border: #dfe4ee; --text: #172033; --muted: #4a5568;
+    --accent: #2563eb; --accent-hover: #1d4ed8; --accent-soft: #e8efff; --accent-text: #1e40af;
+    --kbd-bg: #f1f3f8; --kbd-border: #c5ccd9; --ok: #15803d; --warn: #b45309;
+    --shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+    --ring: 0 0 0 3px #ffffff, 0 0 0 6px #2563eb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1120; --bg-glow: rgba(37, 99, 235, 0.22);
+      --card: #131b2e; --border: #26314a; --text: #e6ebf5; --muted: #a3afc4;
+      --accent-soft: #172554; --accent-text: #bfd3ff;
+      --kbd-bg: #1c263d; --kbd-border: #3a4763; --ok: #4ade80; --warn: #fbbf24;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.35);
+      --ring: 0 0 0 3px #0b1120, 0 0 0 6px #93b4ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text); font-size: 16px; line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: radial-gradient(1200px 480px at 50% -120px, var(--bg-glow), transparent 70%), var(--bg);
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { text-align: center; margin-bottom: 32px; }
+  h1 { font-size: clamp(1.75rem, 4vw + 0.5rem, 2.25rem); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.02em; }
+  h2 { font-size: 1.25rem; line-height: 1.3; margin: 0 0 16px; display: flex; align-items: center; gap: 12px; }
+  p { margin: 0 0 12px; }
+  .lead { color: var(--muted); font-size: 1.0625rem; max-width: 560px; margin: 0 auto; }
+  .tag { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent-text); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; margin-bottom: 24px; box-shadow: var(--shadow); }
+  .hero { text-align: center; padding: 32px 24px 16px; border-color: color-mix(in srgb, var(--accent) 35%, var(--border)); }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 16px 32px; border-radius: 999px;
+    background: #2563eb; color: #ffffff; font-size: 1.25rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 6px 20px rgba(37, 99, 235, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    cursor: grab; -webkit-user-select: none; user-select: none;
+    transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s ease-out;
+  }
+  .pill:hover { background: #1d4ed8; transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 28px rgba(37, 99, 235, 0.50); }
+  .pill:active { cursor: grabbing; transform: scale(0.98); }
+  .pill:focus-visible { outline: none; box-shadow: var(--ring); }
+  .drag-hint { margin: 16px 0 0; font-weight: 600; }
+  .drag-hint span { display: inline-block; animation: nudge 1.6s ease-in-out infinite; }
+  .muted { color: var(--muted); font-size: 0.9375rem; }
+  .hint { min-height: 1.6em; margin: 4px 0 0; color: var(--warn); font-weight: 600; font-size: 0.9375rem;
+    opacity: 0; transition: opacity 0.2s ease-out; }
+  .hint.show { opacity: 1; }
+  ol.steps { list-style: none; counter-reset: step; margin: 0; padding: 0; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 0 0 16px 44px; }
+  ol.steps > li:last-child { padding-bottom: 0; }
+  ol.steps > li::before {
+    content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 0.875rem; font-weight: 700;
+    background: var(--accent-soft); color: var(--accent-text);
+  }
+  ul.fields { margin: 8px 0 0; padding-left: 20px; }
+  kbd { font: 600 0.8125rem/1 ui-monospace, "SF Mono", Menlo, monospace; padding: 3px 7px; border-radius: 6px;
+    background: var(--kbd-bg); border: 1px solid var(--kbd-border); border-bottom-width: 2px; white-space: nowrap; }
+  .menu { font-weight: 600; }
+  .keys { white-space: nowrap; }
+  .keys kbd + kbd { margin-left: 2px; }
+  code { font: 0.875em ui-monospace, "SF Mono", Menlo, monospace; background: var(--kbd-bg); padding: 2px 6px; border-radius: 4px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 8px 20px; border-radius: 10px; border: 0;
+    background: var(--accent); color: #ffffff; font: inherit; font-weight: 600; cursor: pointer;
+    transition: background-color 0.2s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  .btn:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35); }
+  .btn:active { transform: scale(0.97); }
+  .btn:focus-visible { outline: none; box-shadow: var(--ring); }
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+  .status { font-weight: 600; color: var(--ok); }
+  .status.warn { color: var(--warn); }
+  textarea {
+    display: block; width: 100%; height: 74px; margin-top: 12px; padding: 10px 12px; resize: vertical;
+    font: 0.75rem/1.5 ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); word-break: break-all;
+    background: var(--kbd-bg); border: 1px solid var(--border); border-radius: 8px;
+    transition: border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+  }
+  textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+  .note { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 12px 12px 0;
+    padding: 12px 16px; margin: 16px 0 0; font-size: 0.9375rem; }
+  footer { text-align: center; }
+  @keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+  @media (max-width: 480px) { main { padding-top: 32px; } .card { padding: 20px 16px; } .pill { padding: 16px 24px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .pill, .btn, .hint, textarea, .drag-hint span { animation: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Popup Shield per DuckDuckGo</h1>
+    <p class="lead">Blocca i popup e le nuove schede pubblicitarie su tapemotion.com (e su qualsiasi sito in cui lo clicchi), anche dentro il player video.</p>
+  </header>
+
+  <section class="card hero" aria-labelledby="bm-title">
+    <h2 id="bm-title" style="justify-content:center"><span class="tag">Il tuo segnalibro</span></h2>
+    <a id="bookmarklet" class="pill" href="{{BOOKMARKLET_URL}}" title="Trascinami nella barra dei segnalibri">🛡️ Popup Shield</a>
+    <p class="drag-hint"><span aria-hidden="true">↑</span> Trascinalo nella barra dei segnalibri</p>
+    <p class="muted" style="margin:0">Non vedi la barra? Premi <span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>B</kbd></span>. Poi, sulla pagina del film, clicca il segnalibro.</p>
+    <p id="click-hint" class="hint" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="m1">
+    <h2 id="m1"><span class="tag">Metodo 1</span> Trascina</h2>
+    <ol class="steps">
+      <li>Mostra la barra dei segnalibri: menu <span class="menu">Segnalibri → Mostra la barra dei segnalibri</span> (<span class="keys"><kbd>⇧</kbd><kbd>⌘</kbd><kbd>B</kbd></span>).</li>
+      <li>Trascina il pulsante blu <strong>🛡️ Popup Shield</strong> qui sopra dentro la barra dei segnalibri. Fatto!</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="m2">
+    <h2 id="m2"><span class="tag">Metodo 2</span> A mano</h2>
+    <p class="muted">Se in DuckDuckGo il trascinamento non funziona, crea il segnalibro a mano.</p>
+    <ol class="steps">
+      <li>Copia il codice del segnalibro:
+        <div class="copy-row">
+          <button type="button" id="copy-btn" class="btn">Copia il codice</button>
+          <span id="copy-status" class="status" role="status" aria-live="polite"></span>
+        </div>
+        <label for="bookmarklet-code" class="muted" style="display:block;margin-top:12px">Codice del segnalibro (puoi anche selezionarlo e copiarlo tu):</label>
+        <textarea id="bookmarklet-code" readonly spellcheck="false" autocomplete="off">{{BOOKMARKLET_URL}}</textarea>
+      </li>
+      <li>Apri il menu <span class="menu">Segnalibri → Gestisci segnalibri</span> (<span class="keys"><kbd>⌥</kbd><kbd>⌘</kbd><kbd>B</kbd></span>).</li>
+      <li>Clicca <strong>Nuovo segnalibro</strong>.</li>
+      <li>Compila così:
+        <ul class="fields">
+          <li><strong>Nome:</strong> <code>Popup Shield</code></li>
+          <li><strong>URL:</strong> incolla il codice con <span class="keys"><kbd>⌘</kbd><kbd>V</kbd></span></li>
+          <li><strong>Posizione:</strong> Barra dei segnalibri</li>
+        </ul>
+      </li>
+      <li>Clicca <strong>Aggiungi</strong>.</li>
+    </ol>
+    <p class="note">DuckDuckGo scarta i segnalibri <code>javascript:</code> importati da altri browser, quindi devi crearlo qui, direttamente in DuckDuckGo.</p>
+  </section>
+
+  <section class="card" aria-labelledby="use">
+    <h2 id="use"><span class="tag">Uso</span> Come si usa</h2>
+    <ol class="steps">
+      <li>Apri il film su tapemotion e, <strong>prima di premere play</strong>, clicca <strong>Popup Shield</strong> nella barra dei segnalibri.</li>
+      <li>In alto a destra compare il messaggio <strong>“Popup Shield attivo”</strong>. Il player si ricarica una volta: è normale.</li>
+      <li>Ricliccalo dopo ogni ricaricamento della pagina o quando apri una nuova pagina. Se il messaggio dice <strong>“già attivo”</strong>, la protezione c’è già. Se è arancione e dice <strong>“attivo solo in parte”</strong>, la pagina ha bloccato qualche protezione: ricaricala e riprova.</li>
+    </ol>
+    <p class="note">Se un player mostra un errore (alcuni player si rifiutano di partire quando sono protetti), prova un’altra <strong>“Source”</strong>.</p>
+  </section>
+
+  <footer>
+    <p class="muted">Usi Chrome? Puoi installare invece l’estensione nella cartella <code>extension/</code> (vedi il README): funziona da sola, senza clic.</p>
+  </footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const link = document.getElementById('bookmarklet');
+  const hint = document.getElementById('click-hint');
+  const button = document.getElementById('copy-btn');
+  const code = document.getElementById('bookmarklet-code');
+  const status = document.getElementById('copy-status');
+  let hintTimer = 0;
+
+  // Clicking the bookmarklet here would only protect this page: explain how to use it.
+  link.addEventListener('click', (event) => {
+    event.preventDefault();
+    hint.textContent = 'Qui non fa nulla: trascinalo nella barra dei segnalibri, in alto.';
+    hint.classList.add('show');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => hint.classList.remove('show'), 4000);
+  });
+
+  let labelTimer = 0;
+  const report = (ok) => {
+    status.textContent = ok ? 'Codice copiato! Ora segui il passo 2.' : 'Seleziona il testo e premi ⌘C';
+    status.classList.toggle('warn', !ok);
+    if (!ok) return;
+    button.textContent = '✓ Copiato';
+    clearTimeout(labelTimer);
+    labelTimer = setTimeout(() => {
+      button.textContent = 'Copia il codice';
+    }, 2500);
+  };
+
+  const legacyCopy = () => {
+    code.focus();
+    code.select();
+    code.setSelectionRange(0, code.value.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    report(ok);
+  };
+
+  button.addEventListener('click', () => {
+    status.textContent = '';
+    if (typeof navigator.clipboard?.writeText === 'function') {
+      navigator.clipboard.writeText(code.value).then(() => report(true), legacyCopy);
+    } else {
+      legacyCopy();
+    }
+  });
+})();
+</script>
+</body>
+</html>

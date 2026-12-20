@@ -1,0 +1,25 @@
+{
+  "name": "adblocker-duckduckgo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Popup Shield: blocca popup e schede pubblicitarie su tapemotion.com (estensione Chrome + bookmarklet per DuckDuckGo).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-bookmarklet.mjs",
+    "test": "npm run build && npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test \"tests/unit/**/*.test.mjs\"",
+    "test:e2e": "playwright test",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MattiaDipalma/adblocker-DuckDuckGo.git"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.66.1",
+    "terser": "5.51.4"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>TapeMotion test page</title>
+  </head>
+  <body>
+    <h1>Dune 2021 (test page)</h1>
+    <div id="techniques"></div>
+    <p>
+      <a id="internal-blank" target="_blank" href="/other.html">Another movie (new tab)</a>
+      <a id="internal-same-tab" href="/other.html">Another movie</a>
+      <a
+        id="bounce-302"
+        target="_blank"
+        href="/redirect?to=http%3A%2F%2Fads.test%2Flanding.html%3Ft%3Dbounce-302"
+        >Bounce through a redirect</a
+      >
+      <a
+        id="bounce-slow"
+        target="_blank"
+        href="/redirect?delay=6500&amp;to=http%3A%2F%2Fads.test%2Flanding.html%3Ft%3Dbounce-slow"
+        >Bounce through a slow redirect</a
+      >
+      <a id="slow-internal" target="_blank" href="/redirect?delay=6500&amp;to=%2Fother.html"
+        >Another movie, slow to load</a
+      >
+      <a
+        id="bounce-js"
+        target="_blank"
+        href="/js-redirect.html?to=http%3A%2F%2Fads.test%2Flanding.html%3Ft%3Dbounce-js"
+        >Bounce through a script</a
+      >
+    </p>
+    <iframe id="player" title="player" width="640" height="360"></iframe>
+    <script src="/host-page.js"></script>
+    <script src="/ad-techniques.js"></script>
+  </body>
+</html>
